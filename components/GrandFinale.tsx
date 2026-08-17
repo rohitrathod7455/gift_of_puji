@@ -15,7 +15,7 @@ export default function GrandFinale() {
   const [isGiftOpen, setIsGiftOpen] = useState(false);
   const [typedMessage, setTypedMessage] = useState("");
   
-  const finalLetter = "If you ever revisit this page someday, I hope you're doing great and iss Rohit ke liye Khush rehna hai tumko humesha 😉... kidding khudke liye khush rho because you deserves mam...";
+  const finalLetter = " Didi, you are my biggest inspiration. Happy Birthday Didi — stay happy,stay blessed always. Love you loads! 💛";
 
   // 1. Constellation observer
   const { ref: constellationRef, inView: constellationInView } = useInView({
@@ -62,23 +62,22 @@ export default function GrandFinale() {
     }
   }, [isGiftOpen]);
 
-  // Letter paths coordinates spelling "DISHU"
+  // Letter paths coordinates spelling "DIDI"
   const constellationPaths = [
     // D
     "M 40 20 L 40 100",
     "M 40 20 C 100 20, 100 100, 40 100",
     // I
-    "M 120 20 L 160 20",
-    "M 140 20 L 140 100",
-    "M 120 100 L 160 100",
-    // S
-    "M 240 30 C 240 15, 190 10, 190 40 C 190 70, 240 60, 240 90 C 240 115, 190 110, 190 90",
-    // H
-    "M 280 20 L 280 100",
-    "M 340 20 L 340 100",
-    "M 280 60 L 340 60",
-    // U
-    "M 380 20 L 380 80 C 380 105, 440 105, 440 80 L 440 20"
+    "M 140 20 L 180 20",
+    "M 160 20 L 160 100",
+    "M 140 100 L 180 100",
+    // D
+    "M 230 20 L 230 100",
+    "M 230 20 C 290 20, 290 100, 230 100",
+    // I
+    "M 330 20 L 370 20",
+    "M 350 20 L 350 100",
+    "M 330 100 L 370 100",
   ];
 
   // Star node positions on the path junctions
@@ -86,13 +85,11 @@ export default function GrandFinale() {
     // D
     { x: 40, y: 20 }, { x: 40, y: 60 }, { x: 40, y: 100 }, { x: 81, y: 60 },
     // I
-    { x: 120, y: 20 }, { x: 140, y: 20 }, { x: 160, y: 20 }, { x: 140, y: 60 }, { x: 120, y: 100 }, { x: 140, y: 100 }, { x: 160, y: 100 },
-    // S
-    { x: 240, y: 30 }, { x: 190, y: 40 }, { x: 215, y: 65 }, { x: 240, y: 90 }, { x: 190, y: 90 },
-    // H
-    { x: 280, y: 20 }, { x: 280, y: 60 }, { x: 280, y: 100 }, { x: 340, y: 20 }, { x: 340, y: 60 }, { x: 340, y: 100 },
-    // U
-    { x: 380, y: 20 }, { x: 380, y: 80 }, { x: 410, y: 94 }, { x: 440, y: 80 }, { x: 440, y: 20 }
+    { x: 140, y: 20 }, { x: 160, y: 20 }, { x: 180, y: 20 }, { x: 160, y: 60 }, { x: 140, y: 100 }, { x: 160, y: 100 }, { x: 180, y: 100 },
+    // D
+    { x: 230, y: 20 }, { x: 230, y: 60 }, { x: 230, y: 100 }, { x: 271, y: 60 },
+    // I
+    { x: 330, y: 20 }, { x: 350, y: 20 }, { x: 370, y: 20 }, { x: 350, y: 60 }, { x: 330, y: 100 }, { x: 350, y: 100 }, { x: 370, y: 100 },
   ];
 
   return (
@@ -128,7 +125,7 @@ export default function GrandFinale() {
 
               {/* Constellation SVG Canvas */}
               <svg 
-                viewBox="0 0 480 120" 
+                viewBox="0 0 410 120" 
                 className="w-full max-w-2xl h-auto drop-shadow-[0_0_20px_rgba(251,191,36,0.35)]"
               >
                 {/* Drawn Connecting Lines */}
@@ -175,7 +172,7 @@ export default function GrandFinale() {
               className="text-center flex flex-col items-center"
             >
               <h1 className="text-3xl md:text-5xl font-extralight tracking-[0.35em] text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-pink-400 to-violet-400 drop-shadow-[0_0_20px_rgba(244,114,182,0.4)] uppercase">
-                HAPPY BIRTHDAY DISHU
+                HAPPY BIRTHDAY DIDI
               </h1>
               <motion.div
                 initial={{ opacity: 0 }}
@@ -260,11 +257,11 @@ export default function GrandFinale() {
 
           {/* Credits Paragraph */}
           <p className="text-zinc-500 font-mono text-xs md:text-sm tracking-[0.2em] leading-loose uppercase max-w-md md:max-w-lg">
-            Made with lots of debugging, late nights, thousands of lines of code, and one genuine wish to make you smile.. so hasi nahi bhi aayi and khushi nahi bhi hui still smile kr dena... atleast i deserve to see you smile aaj(actually i deserve to see you smile everyday but still 😅) because you are the Best...💛
+            Made with ❤️ by Rohit  | Special thanks to Pooja (siso) for being the inspiration behind this heartfelt gift. This digital experience is a token of love, memories, and cherished moments shared together. May it bring a smile to your face and warmth to your heart. 💛
           </p>
 
           <span className="mt-16 text-[9px] font-mono tracking-[0.3em] text-zinc-700 uppercase">
-            © 3 AUGUST | Crafted with ❤️ by Rohit
+            © 18 AUGUST | Crafted with ❤️ by Rohit
           </span>
         </motion.div>
       </div>

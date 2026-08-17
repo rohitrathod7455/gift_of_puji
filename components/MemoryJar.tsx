@@ -9,15 +9,14 @@ export default function MemoryJar() {
   const [particles, setParticles] = useState<{ id: number; left: string; top: string; size: number; delay: number; duration: number }[]>([]);
 
   const memories = [
-    "That time we stayed up until 4 AM talking about everything and nothing....",
-    "The spontaneous road trip Poonawaala ka kabristan where you were scared but I loved when you were close to me.",
-    "When we first met outside the gym and talked for hours and then I realized I had to leave but I didn't want to.",
-    "When you used to say 'Mujhe borr horaaa' and I used to reply 'Mujhee bhi borrr horaaaaa' and then when you used to reply with 'aur hota kya hai tujhee'...",
-    "Woh roj milne ki streak bnana like miss krna is impossible",
-    "The way you used to tell ki har raat ko khane ke baad bhi tumhe bhuk lgti thi and you said ki'bhuk lg rh hai yaar'",
-    "umm woh gaadi pr se girne waala toh yaad na krna hi better hai ig...",
-    "Remember when coincidently we were listening to the same song 'Teri jhuki nazar' and we were like 'Iske picche koi toh reason hogaa' and i was very happy ... ",
-    "When you wished me din mei bohoot baar happy birthday trying to make me feel special and I was like 'Thankyouuuu' but deep down I loved it."
+    "when we used to travel by cycle double seat especially dukan pe jaane ke liye",
+    "jb bhi you used to come back home from other city and I used to wait eagerly ki khane ko kya laaya hoga ... especially for the hide & seek cookies..",
+    "when I first time travelled the most through bus , jb we were going to dhule and I slept on you shoulders as you knew that i dont feel good on the bus",
+    "that raksha bandhan gift when me and montuu gave you the same watch but during different years...",
+    "when you used to tell me to wake you up after 15 min ; but i always used to get scared because i knew tujhe uthana mtlb tu gussa kregi so...",
+    "when we used to have a conflict and when you make maggie , i was like abhi toh jhagda hua hai ab kaise maggie maangu 🤣",
+    "Teri chai banana waali habit... subah subah ki wo pyaari chai aur teri lot of talks... honestly those are the best mornings 🍵",
+    "Woh fights jo hum karte the sirf ek remote ke liye... aur phir 5 min mein sab normal 😂 Siblings ka asli pyaar yahi hai.",
   ];
 
   // Generate memory core particles on mount

@@ -14,13 +14,12 @@ export default function ComplimentMachine() {
   const [ripples, setRipples] = useState<Ripple[]>([]);
 
   const compliments = [
-    "You have the kind of laugh that makes everyone else start laughing.",
-    "ummm ... Bheege hoth teree... Pyaasa dil mera...😂",
-    "jbse tum mili ho meri zindagi ko Disha mil gayi hai...",
-    "You're divine from my frame of reference... and I love the way you make me feel when I'm around you.",
-    "There is a quiet magic in the way you care about the little things.",
-    "I like the way you breathe Cherry..."
-  ];
+    "A girl with always good decisions , and a heart of gold - that's you, Didi 💖",
+    "whenever I stuck at any position or decision i just listen to your advice and it always works out for me. You are my guiding star 🌟",
+    "you're a combo of beauty, brains, and kindness, Didi. Truly inspiring! 💫",
+    "Jab bhi life confusing lagi, tera advice woh GPS tha jo kabhi wrong turn nahi deta 🧭",
+    "you're the happiness of our house, the laughter in our hearts, and the warmth in our souls. Love you, Didi! 💛",
+    "you're the kind of person who makes everyone around you feel special. Your presence is a gift, Didi! 🎁",];
 
   const handlePress = (e: React.MouseEvent<HTMLButtonElement>) => {
     // 1. Calculate click coordinate offset for the ripple effect

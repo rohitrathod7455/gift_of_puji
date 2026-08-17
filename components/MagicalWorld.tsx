@@ -11,7 +11,6 @@ import MemoryJar from "@/components/MemoryJar";
 import ComplimentMachine from "@/components/ComplimentMachine";
 import MiniGame from "@/components/MiniGame";
 import GrandFinale from "@/components/GrandFinale";
-import SecretGallery from "@/components/SecretGallery";
 
 export default function MagicalWorld() {
   const [fireflies, setFireflies] = useState<{ id: number; top: string; left: string; size: number; delay: number; duration: number }[]>([]);
@@ -250,12 +249,7 @@ export default function MagicalWorld() {
         <MiniGame />
       </div>
 
-      {/* Fold 6: The Secret Gallery */}
-      <div className="relative min-h-[100vh] w-full flex flex-col items-center justify-start z-20 pb-20">
-        <SecretGallery />
-      </div>
-
-      {/* Fold 7: The Grand Finale */}
+      {/* Fold 6: The Grand Finale */}
       <div className="relative min-h-[120vh] w-full flex flex-col items-center justify-start z-20 pb-48 pt-10">
         <GrandFinale />
       </div>

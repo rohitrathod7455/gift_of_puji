@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import confetti from "canvas-confetti";
 
 interface Balloon {
   id: number;
@@ -24,7 +24,6 @@ interface Spark {
 export default function MiniGame() {
   const [popped, setPopped] = useState<Record<number, boolean>>({});
   const [sparks, setSparks] = useState<Spark[]>([]);
-  const [isLetterOpen, setIsLetterOpen] = useState(false);
 
   const balloons: Balloon[] = [
     { id: 1, color: "#ec4899", gradient: "from-pink-400 to-pink-600", x: "12%", yStart: 250, swayRange: 15, duration: 4.2, delay: 0.2 },
@@ -37,17 +36,11 @@ export default function MiniGame() {
   const poppedCount = Object.values(popped).filter(Boolean).length;
   const isUnlocked = poppedCount === 5;
 
-  useEffect(() => {
-    if (isUnlocked) {
-      setIsLetterOpen(true);
-    }
-  }, [isUnlocked]);
-
   const handlePop = (balloon: Balloon) => {
     if (popped[balloon.id]) return;
 
-    // 1. Set as popped
-    setPopped((prev) => ({ ...prev, [balloon.id]: true }));
+    const newPopped = { ...popped, [balloon.id]: true };
+    setPopped(newPopped);
 
     // 2. Generate burst sparks
     const color = balloon.color;
@@ -65,34 +58,31 @@ export default function MiniGame() {
     setTimeout(() => {
       setSparks((prev) => prev.filter((s) => !newSparks.some((ns) => ns.id === s.id)));
     }, 850);
+
+    // If all popped, launch celebratory confetti!
+    if (Object.values(newPopped).filter(Boolean).length === 5) {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
   };
 
   return (
-    <div className="relative flex flex-col items-center justify-center py-20 px-6 z-20 w-full min-h-[600px] overflow-hidden select-none">
-      {/* Import Caveat font for handwriting letter style */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap');
-        .font-handwritten {
-          font-family: 'Caveat', cursive;
-        }
-      `,
-        }}
-      />
-
+    <div className="relative flex flex-col items-center justify-center py-20 px-6 z-20 w-full min-h-[500px] overflow-hidden select-none">
       {/* Game Counter Header */}
       <div className="text-center mb-12">
         <h2 className="text-sm md:text-base tracking-[0.25em] font-mono uppercase font-light text-zinc-400">
-          Pop the balloons to unlock a secret
+          {isUnlocked ? "YAY! All balloons popped! 🎉" : "Pop all the balloons! 🎈"}
         </h2>
         <p className="mt-3 text-2xl font-semibold font-mono tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-yellow-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]">
-          {poppedCount}/5
+          {isUnlocked ? "Happy Birthday Didi! 🎂✨" : `${poppedCount}/5`}
         </p>
       </div>
 
       {/* Balloons Playfield container */}
-      <div className="relative w-full max-w-4xl h-[400px] border border-white/5 bg-white/2 rounded-2xl overflow-hidden backdrop-blur-[1px]">
+      <div className="relative w-full max-w-4xl h-[360px] border border-white/5 bg-white/2 rounded-2xl overflow-hidden backdrop-blur-[1px] flex items-center justify-center">
         {/* Render Balloons */}
         <AnimatePresence>
           {balloons.map((b) => {
@@ -180,6 +170,23 @@ export default function MiniGame() {
           })}
         </AnimatePresence>
 
+        {/* Celebration text when all popped */}
+        {isUnlocked && (
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.6, type: "spring" }}
+            className="text-center p-6"
+          >
+            <p className="text-xl md:text-2xl font-mono text-amber-200 tracking-wider">
+              ✨ You popped them all! ✨
+            </p>
+            <p className="text-xs text-zinc-400 tracking-widest mt-2 uppercase font-light">
+              Keep scrolling down to see the final surprise!
+            </p>
+          </motion.div>
+        )}
+
         {/* Pop Particle Sparks */}
         {sparks.map((s) => (
           <motion.div
@@ -198,112 +205,7 @@ export default function MiniGame() {
             }}
           />
         ))}
-
-        {/* Secret card reveal inside container */}
-        <AnimatePresence>
-          {isUnlocked && isLetterOpen && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6 }}
-              className="fixed inset-0 flex items-center justify-center p-4 z-50 bg-black/85 backdrop-blur-sm"
-            >
-              {/* Old Letter Container */}
-              <motion.div
-                initial={{ scale: 0.9, y: 30 }}
-                animate={{ scale: 1, y: 0 }}
-                exit={{ scale: 0.9, y: 30 }}
-                transition={{ type: "spring", damping: 20, stiffness: 100 }}
-                className="relative w-full max-w-xl max-h-[80vh] overflow-y-auto letter-scrollbar bg-[#fdfbf7] text-[#3d2f26] p-8 md:p-12 rounded-lg border-8 border-[#f4eedb] outline outline-2 outline-[#c8bba6] outline-offset-[-6px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col select-text"
-              >
-                {/* Scrollbar CSS */}
-                <style dangerouslySetInnerHTML={{ __html: `
-                  .letter-scrollbar::-webkit-scrollbar {
-                    width: 6px;
-                  }
-                  .letter-scrollbar::-webkit-scrollbar-track {
-                    background: transparent;
-                  }
-                  .letter-scrollbar::-webkit-scrollbar-thumb {
-                    background: #c8bba6;
-                    border-radius: 3px;
-                  }
-                `}} />
-
-                {/* Close Button */}
-                <button
-                  onClick={() => setIsLetterOpen(false)}
-                  className="absolute top-4 right-4 p-2 hover:bg-black/5 rounded-full transition-colors duration-200 cursor-pointer"
-                >
-                  <X className="w-5 h-5 text-[#8a7662]" />
-                </button>
-
-                {/* Wax seal or decorative heading */}
-                <div className="flex flex-col items-center mb-6 border-b border-[#ebdccb] pb-4">
-                  <div className="w-9 h-9 rounded-full bg-[#a33835] shadow-[0_2px_6px_rgba(0,0,0,0.3)] flex items-center justify-center text-amber-200 font-serif text-sm font-bold mb-2 select-none">
-                    D
-                  </div>
-                  <h3 className="text-xs font-mono tracking-[0.3em] uppercase text-[#8a7662] select-none">
-                    A Secret Unlocked
-                  </h3>
-                </div>
-
-                {/* Heartfelt Letter Contents */}
-                <div className="space-y-6 text-[#4a3b32] text-xl md:text-2xl leading-relaxed text-left font-handwritten px-2">
-                  <p>Dishu,</p>
-                  <p>
-                    You have a beautiful divine soul; I like the way you
-                    are... stay as you want to just be happy forever and ever and
-                    ever; because thats what matters to me ...the moment you spent
-                    with me were best and i will always remember those moments as
-                    moments of joy...
-                  </p>
-                  <p>
-                    And i know we will continue to stay happy ,
-                    facing few glitches which will come in your way in my way but
-                    yeah in the end sab theek hi hoga and accha hoga ... because
-                    tu tu hai yaar ... tu kaisi bhi rehle pyaari hi lgegi ...
-                    gussa krle ya role ya rude behave krle i know how much you
-                    actually cares and you are actually a best combo of cuteness ,
-                    gorgeously gorgeousness , hotness , divineness and purity
-                    ...and I actually admires you ... cuz you are the best and
-                    deserves everything in my frame of reference...💛
-                  </p>
-                  <p>
-                    Maybe one day years from now, you'll forget most of the gifts, the
-                    wishes, and even this message. But I hope you never forget one
-                    thing: somewhere in this world, there is someone who will
-                    always believe that meeting you was one of the luckiest things
-                    that ever happened to him.
-                  </p>
-                  <p className="border-t border-[#ebdccb] pt-4 mt-6">
-                    Happy Birthday. Stay exactly the
-                    way you are, because in my little corner of the universe,
-                    you're already the best thing about it. Happy Birthday! 💫💖
-                  </p>
-                </div>
-
-                {/* Subtext signature */}
-                <span className="mt-8 text-[10px] font-mono tracking-[0.2em] text-[#8a7662]/60 uppercase font-light text-center select-none">
-                  With all the love
-                </span>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
-
-      {isUnlocked && !isLetterOpen && (
-        <motion.button
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          onClick={() => setIsLetterOpen(true)}
-          className="mt-6 px-6 py-2.5 bg-gradient-to-r from-amber-400/80 to-yellow-500/80 hover:from-amber-400 hover:to-yellow-500 text-zinc-950 rounded-xl font-mono text-xs tracking-widest uppercase font-semibold shadow-[0_0_15px_rgba(251,191,36,0.3)] transition-all duration-300 active:scale-95 cursor-pointer z-30"
-        >
-          Reopen Secret Letter
-        </motion.button>
-      )}
     </div>
   );
 }

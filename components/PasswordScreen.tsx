@@ -21,7 +21,7 @@ export default function PasswordScreen({ onUnlock }: PasswordScreenProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password.toLowerCase() === "mujhe borr hora") {
+    if (password.toLowerCase() === "pikachu") {
       setIsWrong(false);
       setIsUnlocked(true);
       setTimeout(() => {
@@ -100,10 +100,10 @@ export default function PasswordScreen({ onUnlock }: PasswordScreenProps) {
 
         {/* Text descriptions */}
         <h2 className="text-zinc-200 text-lg md:text-xl font-medium tracking-wide mb-2">
-          Every magical place has a secret.
+          Yeh jagah sirf apno ke liye hai... 💛
         </h2>
         <p className="text-zinc-500 text-xs md:text-sm tracking-normal max-w-[280px] mb-8 font-light leading-relaxed">
-          Unlock the gate with the key to proceed.
+          Hint: Tum kaun ho meri zindagi mein? (lowercase mein likho)
         </p>
 
         {/* Form Input Section */}

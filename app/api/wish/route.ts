@@ -36,3 +36,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Failed to save wish on server" }, { status: 500 });
   }
 }
+
+export async function GET() {
+  try {
+    const filePath = path.join(process.cwd(), "wishes.json");
+    if (!fs.existsSync(filePath)) {
+      return NextResponse.json([]);
+    }
+    const fileContent = fs.readFileSync(filePath, "utf-8");
+    const wishes = JSON.parse(fileContent);
+    return NextResponse.json(wishes);
+  } catch (error) {
+    return NextResponse.json({ error: "Failed to read wishes" }, { status: 500 });
+  }
+}

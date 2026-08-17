@@ -16,16 +16,16 @@ export default function SecretGallery() {
   const [isOpen, setIsOpen] = useState(false);
 
   const cards: MemoryCard[] = [
-    { id: 1, gradient: "from-pink-500/20 via-rose-500/20 to-orange-500/10", caption: "summer mei college se aane waali dishu...", number: "01", imagePath: "/photos/secret_1.jpg" },
-    { id: 2, gradient: "from-purple-500/20 via-indigo-500/20 to-blue-500/10", caption: "Afternoon mei neend se uthi hui dishuu...", number: "02", imagePath: "/photos/secret_2.jpg" },
-    { id: 3, gradient: "from-blue-500/20 via-cyan-500/20 to-teal-500/10", caption: "Mature and job vibes waali dishuuu...", number: "03", imagePath: "/photos/secret_3.jpg" },
-    { id: 4, gradient: "from-teal-500/20 via-emerald-500/20 to-green-500/10", caption: "Traditional and magical dishuuuu...", number: "04", imagePath: "/photos/secret_4.jpeg" },
-    { id: 5, gradient: "from-green-500/20 via-lime-500/20 to-yellow-500/10", caption: "Hot but trying to be cute waali cherry...", number: "05", imagePath: "/photos/secret_5.jpeg" },
-    { id: 6, gradient: "from-yellow-500/20 via-amber-500/20 to-orange-500/10", caption: "Mere andar ke emraan hashmi ko jagane waali dishuuu...", number: "06", imagePath: "/photos/secret_6.jpg" },
-    { id: 7, gradient: "from-orange-500/20 via-red-500/20 to-pink-500/10", caption: "Pretty doll jaisi fairy dishuu...", number: "07", imagePath: "/photos/secret_7.jpg" },
-    { id: 8, gradient: "from-red-500/20 via-pink-500/20 to-fuchsia-500/10", caption: "Better not to talk about this memory 😅", number: "08", imagePath: "/photos/secret_8.jpg" },
-    { id: 9, gradient: "from-fuchsia-500/20 via-purple-500/20 to-violet-500/10", caption: "Moh maaya se upar uth chuki hui dishu...", number: "09", imagePath: "/photos/secret_9.jpg" },
-    { id: 10, gradient: "from-zinc-500/20 via-slate-500/20 to-zinc-600/10", caption: "My loved one dishuu...", number: "10", imagePath: "/photos/secret_10.jpg" },
+    { id: 1, gradient: "from-pink-500/20 via-rose-500/20 to-orange-500/10", caption: "Meri pyaari Badi Behna ki classic pose 📸", number: "01", imagePath: "/photos/secret_1.jpg" },
+    { id: 2, gradient: "from-purple-500/20 via-indigo-500/20 to-blue-500/10", caption: "Didi ghar pe relax mode mein... don't disturb 😂", number: "02", imagePath: "/photos/secret_2.jpg" },
+    { id: 3, gradient: "from-blue-500/20 via-cyan-500/20 to-teal-500/10", caption: "Professional aur sorted waali Badi Behna 💼", number: "03", imagePath: "/photos/secret_3.jpg" },
+    { id: 4, gradient: "from-teal-500/20 via-emerald-500/20 to-green-500/10", caption: "Traditional look mein Didi bilkul pari lagti hai ✨", number: "04", imagePath: "/photos/secret_4.jpeg" },
+    { id: 5, gradient: "from-green-500/20 via-lime-500/20 to-yellow-500/10", caption: "Cute aur classy combo - sirf Didi kar sakti hai 😍", number: "05", imagePath: "/photos/secret_5.jpeg" },
+    { id: 6, gradient: "from-yellow-500/20 via-amber-500/20 to-orange-500/10", caption: "Didi ka favourite moment - capture karna mushkil tha 🌟", number: "06", imagePath: "/photos/secret_6.jpg" },
+    { id: 7, gradient: "from-orange-500/20 via-red-500/20 to-pink-500/10", caption: "Fairy jaisi meri Badi Behna 🧚‍♀️", number: "07", imagePath: "/photos/secret_7.jpg" },
+    { id: 8, gradient: "from-red-500/20 via-pink-500/20 to-fuchsia-500/10", caption: "Yeh wali memory? Seedha skip kar dete hain 😅", number: "08", imagePath: "/photos/secret_8.jpg" },
+    { id: 9, gradient: "from-fuchsia-500/20 via-purple-500/20 to-violet-500/10", caption: "Chill mode Didi - unbothered and glowing 🌸", number: "09", imagePath: "/photos/secret_9.jpg" },
+    { id: 10, gradient: "from-zinc-500/20 via-slate-500/20 to-zinc-600/10", caption: "Meri sabse favourite insaan - my Badi Behna 💛", number: "10", imagePath: "/photos/secret_10.jpg" },
   ];
 
   return (
@@ -57,7 +57,7 @@ export default function SecretGallery() {
         
         {/* Glowing trigger text */}
         <p className="mt-6 text-zinc-400 text-xs md:text-sm tracking-[0.2em] text-center font-light leading-relaxed group-hover:text-zinc-200 transition-colors duration-300 max-w-xs drop-shadow-[0_0_8px_rgba(255,255,255,0.1)]">
-          Click here to find how you look through my eyes...
+          Click here to see Didi through my eyes... 💛
         </p>
       </div>
 
@@ -82,7 +82,7 @@ export default function SecretGallery() {
             {/* Modal Title Header */}
             <div className="text-center mb-8 md:mb-12">
               <h2 className="text-xs md:text-sm font-mono tracking-[0.35em] text-zinc-400 uppercase font-semibold">
-                Through My Eyes
+                Meri Badi Behna, Mere Nazariye Se
               </h2>
               <p className="text-[10px] md:text-xs text-zinc-500 tracking-[0.2em] uppercase font-light mt-2">
                 Swipe or scroll horizontally to explore

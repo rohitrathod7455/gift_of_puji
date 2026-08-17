@@ -11,10 +11,10 @@ export default function StoryScene() {
   });
 
   const lines = [
-    "Sometimes...",
-    "we meet people...",
-    "who unknowingly make ordinary days brighter...",
-    "And you are that person for me Cherry...💛"
+    "Growing up...",
+    "I had a superhero by my side...",
+    "who showed me the way when I was lost...",
+    "And Didi, that superhero has always been you 💛"
   ];
 
   const containerVariants = {

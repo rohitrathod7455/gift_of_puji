@@ -12,7 +12,7 @@ export default function CakeScene() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [wishSubmitted, setWishSubmitted] = useState(false);
   const [showWishInput, setShowWishInput] = useState(false);
-  const fullMessage = "Happy Birthday Dishaaa! ✨🍰✨";
+  const fullMessage = "Happy Birthday Pujiii! ✨🎂✨";
 
   // Typewriter effect triggered once candles are blown out
   useEffect(() => {
@@ -41,7 +41,7 @@ export default function CakeScene() {
     try {
       // Save locally to localStorage as a backup
       if (typeof window !== "undefined") {
-        localStorage.setItem("dishu_wish", wishText.trim());
+        localStorage.setItem("didi_wish", wishText.trim());
       }
 
       // Send to server API route
@@ -249,7 +249,7 @@ export default function CakeScene() {
                   transition={{ delay: 2.2, duration: 1 }}
                   className="text-[10px] md:text-xs text-zinc-400 tracking-[0.35em] uppercase font-light mt-4"
                 >
-                  May your year be filled with magic
+                   May this year bring you endless joy, Didi
                 </motion.p>
 
                 {/* Make a Wish Box */}
