@@ -98,13 +98,10 @@ export default function PasswordScreen({ onUnlock }: PasswordScreenProps) {
           <span className="absolute -inset-1 rounded-full border border-white/5 pointer-events-none animate-ping opacity-25" />
         </div>
 
-        {/* Text descriptions */}
-        <h2 className="text-zinc-200 text-lg md:text-xl font-medium tracking-wide mb-2">
-          Yeh jagah sirf apno ke liye hai... 💛
+        {/* Text description */}
+        <h2 className="text-zinc-200 text-lg md:text-xl font-medium tracking-wide mb-8">
+          enter your password
         </h2>
-        <p className="text-zinc-500 text-xs md:text-sm tracking-normal max-w-[280px] mb-8 font-light leading-relaxed">
-          Hint: Tum kaun ho meri zindagi mein? (lowercase mein likho)
-        </p>
 
         {/* Form Input Section */}
         <form onSubmit={handleSubmit} className="w-full relative flex flex-col items-center">
@@ -114,7 +111,7 @@ export default function PasswordScreen({ onUnlock }: PasswordScreenProps) {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter the secret word..."
+              placeholder="Enter password..."
               disabled={isUnlocked}
               className={`w-full py-3.5 pl-5 pr-12 bg-white/5 text-white border rounded-xl outline-none text-center text-sm md:text-base tracking-[0.2em] font-medium transition-all duration-300 placeholder:text-zinc-600 placeholder:tracking-normal placeholder:font-light ${
                 isWrong
